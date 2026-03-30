@@ -1,0 +1,42 @@
+package org.jsp.smartautomationengine.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.math.BigInteger;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Table(name = "WorkFlowModel_master")
+public class WorkFlowModel extends BaseEntity {
+
+    @Id
+    @Column(name = "alt_key")
+    private BigInteger altkey;
+
+    @Column(name = "code")
+    private String code;
+
+    @Column(name = "work_Flow_Name")
+    private String workFlowName;
+
+    @Column(name = "work_Flow_Code")
+    private String workFlowCode;
+
+    @Column(name = "work_Flow_Id")
+    private String workFlowId;
+
+    @Column(name = "tenant_Id")
+    private String tenantId;
+
+    @Column(name = "work_Flow_Version")
+    private String workFlowVersion = "0";
+
+    @Column(name = "status_Flan")
+    private String statusFlag = "DRAFT";
+
+
+}
