@@ -1,0 +1,615 @@
+2026-03-31T12:26:12.924+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 26980 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:26:12.924+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:26:13.003+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:26:13.003+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:26:14.521+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:26:14.582+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 58 ms. Found 1 JPA repository interface.
+2026-03-31T12:26:15.601+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:26:15.617+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:26:15.617+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:26:15.674+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2671 ms
+2026-03-31T12:26:15.866+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:26:16.324+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6e77637e
+2026-03-31T12:26:16.324+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:26:16.404+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:26:16.482+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:26:17.116+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:26:17.322+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:26:18.430+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:26:18.446+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:26:18.541+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:26:18.813+05:30  WARN 26980 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:26:18.853+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:26:19.409+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:26:19.494+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:26:19.494+05:30  INFO 26980 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 7.249 seconds (process running for 9.457)
+2026-03-31T12:27:28.246+05:30  INFO 26980 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T12:27:28.356+05:30  INFO 26980 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T12:27:28.372+05:30  INFO 26980 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:27:28.372+05:30  INFO 26980 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T12:27:28.387+05:30  INFO 26980 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T12:27:38.298+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 22828 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:27:38.308+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:27:38.375+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:27:38.375+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:27:39.737+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:27:39.803+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 1 JPA repository interface.
+2026-03-31T12:27:40.560+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:27:40.576+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:27:40.584+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:27:40.646+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2271 ms
+2026-03-31T12:27:40.872+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:27:41.218+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@41cd7791
+2026-03-31T12:27:41.218+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:27:41.273+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:27:41.329+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:27:41.995+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:27:42.153+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:27:43.163+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:27:43.180+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:27:43.316+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:27:43.774+05:30  WARN 22828 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:27:43.846+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:27:44.495+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:27:44.591+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:27:44.599+05:30  INFO 22828 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 6.966 seconds (process running for 7.954)
+2026-03-31T12:28:58.793+05:30  INFO 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-2] o.a.c.c.C.[.[.[/SmartAutomationEngine]   : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-31T12:28:58.793+05:30  INFO 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-31T12:28:58.793+05:30  INFO 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-03-31T12:29:00.348+05:30  INFO 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-10] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 575 ms
+2026-03-31T12:29:15.840+05:30  WARN 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-1] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1146, SQLState: 42S02
+2026-03-31T12:29:15.840+05:30  WARN 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-1] org.hibernate.orm.jdbc.error             : Table 'auto_engine.workflow_model_master' doesn't exist
+2026-03-31T12:30:45.460+05:30  WARN 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-4] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1146, SQLState: 42S02
+2026-03-31T12:30:45.460+05:30  WARN 22828 --- [SmartAutomationEngine] [http-nio-8080-exec-4] org.hibernate.orm.jdbc.error             : Table 'auto_engine.workflow_model_master' doesn't exist
+2026-03-31T12:39:47.106+05:30  INFO 22828 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T12:39:47.227+05:30  INFO 22828 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T12:39:47.256+05:30  INFO 22828 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:39:47.271+05:30  INFO 22828 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T12:39:47.287+05:30  INFO 22828 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T12:39:51.824+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 3992 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:39:51.828+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:39:51.896+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:39:51.899+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:39:53.381+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:39:53.466+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 61 ms. Found 1 JPA repository interface.
+2026-03-31T12:39:54.234+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:39:54.250+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:39:54.250+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:39:54.329+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2429 ms
+2026-03-31T12:39:54.529+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:39:54.938+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@41cd7791
+2026-03-31T12:39:54.938+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:39:55.001+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:39:55.084+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:39:55.652+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:39:55.779+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:39:56.668+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:39:56.683+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:39:56.763+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:39:57.019+05:30  WARN 3992 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:39:57.075+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:39:57.609+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:39:57.700+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:39:57.717+05:30  INFO 3992 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 6.631 seconds (process running for 7.769)
+2026-03-31T12:40:10.179+05:30  INFO 3992 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/SmartAutomationEngine]   : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-31T12:40:10.179+05:30  INFO 3992 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-31T12:40:10.179+05:30  INFO 3992 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-03-31T12:42:29.170+05:30  INFO 3992 --- [SmartAutomationEngine] [http-nio-8080-exec-7] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 484 ms
+2026-03-31T12:44:18.456+05:30  INFO 3992 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T12:44:18.555+05:30  INFO 3992 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T12:44:18.571+05:30  INFO 3992 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:44:18.571+05:30  INFO 3992 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T12:44:18.571+05:30  INFO 3992 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T12:44:26.339+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 25048 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:44:26.339+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:44:26.411+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:44:26.411+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:44:27.826+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:44:27.889+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 48 ms. Found 1 JPA repository interface.
+2026-03-31T12:44:28.664+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:44:28.664+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:44:28.664+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:44:28.744+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2331 ms
+2026-03-31T12:44:28.971+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:44:29.356+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6bdb30ba
+2026-03-31T12:44:29.356+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:44:29.404+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:44:29.451+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:44:30.020+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:44:30.168+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:44:31.100+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:44:31.116+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:44:31.245+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:44:31.590+05:30  WARN 25048 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:44:31.622+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:44:32.247+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:44:32.320+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:44:32.336+05:30  INFO 25048 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 6.598 seconds (process running for 7.524)
+2026-03-31T12:44:46.539+05:30  INFO 25048 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/SmartAutomationEngine]   : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-31T12:44:46.539+05:30  INFO 25048 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-31T12:44:46.539+05:30  INFO 25048 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-03-31T12:44:47.962+05:30  INFO 25048 --- [SmartAutomationEngine] [http-nio-8080-exec-2] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 585 ms
+2026-03-31T12:49:52.007+05:30  INFO 25048 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T12:49:52.137+05:30  INFO 25048 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T12:49:52.147+05:30  INFO 25048 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:49:52.147+05:30  INFO 25048 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T12:49:52.162+05:30  INFO 25048 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T12:49:56.131+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 26356 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:49:56.138+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:49:56.204+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:49:56.204+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:49:57.837+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:49:57.957+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 1 JPA repository interface.
+2026-03-31T12:49:58.847+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:49:58.871+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:49:58.871+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:49:58.947+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2740 ms
+2026-03-31T12:49:59.227+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:49:59.766+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@30d03284
+2026-03-31T12:49:59.775+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:49:59.837+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:49:59.917+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:50:00.527+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:50:00.677+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:50:01.627+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:50:01.637+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:50:01.747+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:50:02.112+05:30  WARN 26356 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:50:02.157+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:50:02.805+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:50:02.945+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:50:02.977+05:30  INFO 26356 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 7.593 seconds (process running for 8.719)
+2026-03-31T12:50:09.868+05:30  INFO 26356 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/SmartAutomationEngine]   : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-31T12:50:09.868+05:30  INFO 26356 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-31T12:50:09.868+05:30  INFO 26356 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-03-31T12:50:11.835+05:30  INFO 26356 --- [SmartAutomationEngine] [http-nio-8080-exec-4] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 531 ms
+2026-03-31T12:51:31.376+05:30  INFO 26356 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T12:51:31.508+05:30  INFO 26356 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T12:51:31.524+05:30  INFO 26356 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:51:31.524+05:30  INFO 26356 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T12:51:31.540+05:30  INFO 26356 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T12:51:40.055+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 7848 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:51:40.065+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:51:40.141+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:51:40.142+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:51:41.799+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:51:41.888+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 72 ms. Found 1 JPA repository interface.
+2026-03-31T12:51:42.808+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:51:42.841+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:51:42.841+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:51:42.974+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2831 ms
+2026-03-31T12:51:43.159+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:51:43.536+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6bdb30ba
+2026-03-31T12:51:43.536+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:51:43.591+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:51:43.679+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:51:44.581+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:51:44.752+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:51:45.898+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:51:45.898+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:51:46.013+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:51:46.337+05:30  WARN 7848 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:51:46.392+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:51:47.117+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:51:47.212+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:51:47.227+05:30  INFO 7848 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 7.857 seconds (process running for 8.662)
+2026-03-31T12:51:53.455+05:30  INFO 7848 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/SmartAutomationEngine]   : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-31T12:51:53.455+05:30  INFO 7848 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-31T12:51:53.455+05:30  INFO 7848 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-03-31T12:55:15.448+05:30  INFO 7848 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T12:55:15.566+05:30  INFO 7848 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T12:55:15.574+05:30  INFO 7848 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:55:15.574+05:30  INFO 7848 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T12:55:15.591+05:30  INFO 7848 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T12:55:23.464+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 23016 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:55:23.464+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:55:23.543+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:55:23.543+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:55:25.065+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:55:25.153+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 72 ms. Found 1 JPA repository interface.
+2026-03-31T12:55:26.048+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:55:26.065+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:55:26.065+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:55:26.134+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2591 ms
+2026-03-31T12:55:26.354+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:55:26.745+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6bdb30ba
+2026-03-31T12:55:26.745+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:55:26.808+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:55:26.857+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:55:27.546+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:55:27.715+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:55:28.727+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:55:28.727+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:55:28.856+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:55:29.106+05:30  WARN 23016 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:55:29.179+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:55:29.807+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:55:29.895+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:55:29.916+05:30  INFO 23016 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 7.143 seconds (process running for 7.973)
+2026-03-31T12:55:37.173+05:30  INFO 23016 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/SmartAutomationEngine]   : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-31T12:55:37.173+05:30  INFO 23016 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-31T12:55:37.181+05:30  INFO 23016 --- [SmartAutomationEngine] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 8 ms
+2026-03-31T12:58:46.573+05:30  INFO 23016 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T12:58:46.700+05:30  INFO 23016 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T12:58:46.724+05:30  INFO 23016 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:58:46.759+05:30  INFO 23016 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T12:58:46.799+05:30  INFO 23016 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T12:58:56.033+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 1804 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T12:58:56.038+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T12:58:56.112+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T12:58:56.115+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T12:58:57.614+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T12:58:57.679+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 54 ms. Found 1 JPA repository interface.
+2026-03-31T12:58:58.461+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T12:58:58.477+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T12:58:58.477+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T12:58:58.545+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2429 ms
+2026-03-31T12:58:58.752+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T12:58:59.155+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2fcc3bfe
+2026-03-31T12:58:59.155+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T12:58:59.248+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-31T12:58:59.346+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-31T12:59:00.076+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T12:59:00.230+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-31T12:59:01.397+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-31T12:59:01.416+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T12:59:01.573+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T12:59:01.959+05:30  WARN 1804 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T12:59:02.037+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-03-31T12:59:03.137+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-03-31T12:59:03.297+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-03-31T12:59:03.316+05:30  INFO 1804 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 7.95 seconds (process running for 8.809)
+2026-03-31T13:00:50.175+05:30  INFO 1804 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-31T13:00:50.276+05:30  INFO 1804 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-03-31T13:00:50.276+05:30  INFO 1804 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T13:00:50.276+05:30  INFO 1804 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-31T13:00:50.292+05:30  INFO 1804 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-31T13:35:55.910+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 4432 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T13:35:55.910+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T13:35:55.969+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T13:35:55.969+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T13:35:57.084+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T13:35:57.143+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+2026-03-31T13:35:57.856+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T13:35:57.868+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T13:35:57.868+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T13:35:57.928+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1959 ms
+2026-03-31T13:35:58.093+05:30 ERROR 4432 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - jdbcUrl is required with driverClassName.
+2026-03-31T13:35:58.096+05:30  WARN 4432 --- [SmartAutomationEngine] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+2026-03-31T13:35:58.100+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-03-31T13:35:58.117+05:30  INFO 4432 --- [SmartAutomationEngine] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-03-31T13:35:58.133+05:30 ERROR 4432 --- [SmartAutomationEngine] [restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:322) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.jsp.smartautomationengine.SmartAutomationEngineApplication.main(SmartAutomationEngineApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.5.jar:4.0.5]
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:309) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 15 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:489) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 25 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 39 common frames omitted
+Caused by: java.lang.IllegalArgumentException: jdbcUrl is required with driverClassName.
+	at com.zaxxer.hikari.HikariConfig.validate(HikariConfig.java:1087) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:76) ~[HikariCP-7.0.2.jar:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig.dataSource(DataSourceConfig.java:23) ~[classes/:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$0.CGLIB$dataSource$1(<generated>) ~[classes/:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-7.0.6.jar:7.0.6]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:398) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$0.dataSource(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 42 common frames omitted
+
+2026-03-31T13:38:08.287+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 8000 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T13:38:08.305+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T13:38:08.351+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T13:38:08.351+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T13:38:09.375+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T13:38:09.427+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 1 JPA repository interface.
+2026-03-31T13:38:10.037+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T13:38:10.052+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T13:38:10.052+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T13:38:10.119+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1768 ms
+2026-03-31T13:38:10.256+05:30 ERROR 8000 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - jdbcUrl is required with driverClassName.
+2026-03-31T13:38:10.276+05:30  WARN 8000 --- [SmartAutomationEngine] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+2026-03-31T13:38:10.281+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-03-31T13:38:10.296+05:30  INFO 8000 --- [SmartAutomationEngine] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-03-31T13:38:10.303+05:30 ERROR 8000 --- [SmartAutomationEngine] [restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:322) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.jsp.smartautomationengine.SmartAutomationEngineApplication.main(SmartAutomationEngineApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.5.jar:4.0.5]
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:309) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 15 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:489) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 25 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 39 common frames omitted
+Caused by: java.lang.IllegalArgumentException: jdbcUrl is required with driverClassName.
+	at com.zaxxer.hikari.HikariConfig.validate(HikariConfig.java:1087) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:76) ~[HikariCP-7.0.2.jar:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig.dataSource(DataSourceConfig.java:23) ~[classes/:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$0.CGLIB$dataSource$1(<generated>) ~[classes/:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-7.0.6.jar:7.0.6]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:398) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$0.dataSource(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 42 common frames omitted
+
+2026-03-31T13:40:49.808+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 6084 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-03-31T13:40:49.813+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T13:40:49.875+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-31T13:40:49.875+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-31T13:40:50.995+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T13:40:51.060+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 53 ms. Found 1 JPA repository interface.
+2026-03-31T13:40:51.741+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-31T13:40:51.757+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T13:40:51.757+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-03-31T13:40:51.803+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1928 ms
+2026-03-31T13:40:51.948+05:30 ERROR 6084 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - jdbcUrl is required with driverClassName.
+2026-03-31T13:40:51.948+05:30  WARN 6084 --- [SmartAutomationEngine] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+2026-03-31T13:40:51.965+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-03-31T13:40:51.982+05:30  INFO 6084 --- [SmartAutomationEngine] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-03-31T13:40:51.998+05:30 ERROR 6084 --- [SmartAutomationEngine] [restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:322) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.jsp.smartautomationengine.SmartAutomationEngineApplication.main(SmartAutomationEngineApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.5.jar:4.0.5]
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:309) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 15 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/jsp/smartautomationengine/config/DataSourceConfig.class]: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:489) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1362) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 25 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.sql.DataSource]: Factory method 'dataSource' threw exception with message: jdbcUrl is required with driverClassName.
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 39 common frames omitted
+Caused by: java.lang.IllegalArgumentException: jdbcUrl is required with driverClassName.
+	at com.zaxxer.hikari.HikariConfig.validate(HikariConfig.java:1087) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:76) ~[HikariCP-7.0.2.jar:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig.dataSource(DataSourceConfig.java:23) ~[classes/:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$0.CGLIB$dataSource$2(<generated>) ~[classes/:na]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-7.0.6.jar:7.0.6]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:398) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.jsp.smartautomationengine.config.DataSourceConfig$$SpringCGLIB$$0.dataSource(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155) ~[spring-beans-7.0.6.jar:7.0.6]
+	... 42 common frames omitted
+

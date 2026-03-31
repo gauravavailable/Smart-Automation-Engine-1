@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigInteger;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
@@ -16,36 +17,56 @@ import java.util.stream.Collectors;
 public class WorkFlowServiceImpl implements WorkFlowService {
 
     @Autowired
-    WorkFlowRepository workFlowRepository;
-
+    WorkFlowRepository repo;
     @Override
     public AppResponseDto processSaveUpload(List<WorkFlowDto> dto) {
-
         try {
+
             List<WorkFlowModel> collect = dto.stream().map(modeldata -> {
-                WorkFlowModel workFlowModel = new WorkFlowModel();
-                workFlowModel.setAltkey(generateAltKey());
-                workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
-                workFlowModel.setSourceData(modeldata.getSourcedata());
-                workFlowModel.setTenantId(modeldata.getTendedid());
-                workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
-                workFlowModel.setTenantId(modeldata.getUniquefield());
-                workFlowModel.setCode(modeldata.getEntitycode());
-                workFlowModel.setWorkFlowVersion(0);
-                workFlowModel.setWorkFlowId(modeldata.getWorkflowcode() + "_" + workFlowModel.getWorkFlowVersion());
-                return workFlowModel;
+
+                Optional<WorkFlowModel> exist = repo.findByWorkflowCodeAndStatusFlag(modeldata.getWorkflowcode(), "DRAFT");
+                WorkFlowModel workFlowModel;
+                if(exist.isPresent()) {
+                    workFlowModel = exist.get();
+                    workFlowModel.setSourceData(modeldata.getSourcedata());
+                    workFlowModel.setTenantId(modeldata.getTendedid());
+                    workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
+                    workFlowModel.setSourceData(modeldata.getUniquefield());
+                    workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
+                }
+                else {
+
+                    workFlowModel = new WorkFlowModel();
+                    workFlowModel.setAltkey(generateAltKey());
+                    workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
+                    workFlowModel.setSourceData(modeldata.getSourcedata());
+                    workFlowModel.setTenantId(modeldata.getTendedid());
+                    workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
+                    workFlowModel.setUniqueField(modeldata.getUniquefield());
+                    workFlowModel.setWorkFlowCode(modeldata.getEntitycode());
+                    workFlowModel.setWorkFlowVersion(0);
+                    workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" + workFlowModel.getWorkFlowVersion());
+                }
+
+                return  workFlowModel;
             }).collect(Collectors.toList());
-            return new AppResponseDto("200", null, "Sucess", workFlowRepository.saveAll(collect));
+
+
+            return new AppResponseDto("200", null, "Sucess", repo.saveAll(collect));
         } catch (Exception e) {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
     }
 
-    private BigInteger generateAltKey() {
-        return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
+    @Override
+    public AppResponseDto findByCodeAndVersion(String id) {
+        return null;
     }
 
 
+    public BigInteger generateAltKey() {
+        return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
+    }
 }
 
 
