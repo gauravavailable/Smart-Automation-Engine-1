@@ -10,7 +10,7 @@ import java.math.BigInteger;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "WorkFlowModel_master")
+@Table(name = "sa_wf")
 public class WorkFlowModel extends BaseEntity {
 
     @Id
@@ -33,10 +33,12 @@ public class WorkFlowModel extends BaseEntity {
     private String tenantId;
 
     @Column(name = "work_Flow_Version")
-    private String workFlowVersion = "0";
+    private Integer workFlowVersion=0;
 
     @Column(name = "status_Flan")
     private String statusFlag = "DRAFT";
 
+    @Column(name = "source_Data")
+    private String sourceData;
 
 }

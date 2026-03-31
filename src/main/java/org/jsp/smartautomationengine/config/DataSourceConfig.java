@@ -3,13 +3,15 @@ package org.jsp.smartautomationengine.config;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 
 import javax.sql.DataSource;
-
+@Configuration
 public class DataSourceConfig {
+
     @Bean
     public DataSource dataSource() {
         HikariConfig hikariConfig = new HikariConfig();
@@ -26,7 +28,7 @@ public class DataSourceConfig {
         LocalContainerEntityManagerFactoryBean emf =
                 new LocalContainerEntityManagerFactoryBean();
         emf.setDataSource(dataSource());
-        emf.setPackagesToScan("org.jsp.esop.entity");
+        emf.setPackagesToScan("org.jsp.smartautomationengine.entity");
         emf.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         return emf;
     }
