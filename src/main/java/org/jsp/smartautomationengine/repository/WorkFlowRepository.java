@@ -12,5 +12,7 @@ public interface WorkFlowRepository extends JpaRepository<WorkFlowModel, BigInte
 
     public Optional<WorkFlowModel> findByWorkFlowCodeAndStatusFlag(String wf, String status);
 
+    public Optional<WorkFlowModel> findByWorkFlowCodeAndStatusFlagAndWorkFlowId(String wf, String status,  String Id);
+
 }
 

@@ -1,6 +1,7 @@
 package org.jsp.smartautomationengine.controller;
 
 import org.jsp.smartautomationengine.dto.AppResponseDto;
+import org.jsp.smartautomationengine.dto.UpdateStatusDto;
 import org.jsp.smartautomationengine.dto.WorkFlowDto;
 import org.jsp.smartautomationengine.service.WorkFlowServiceImpl;
 import org.slf4j.Logger;
@@ -23,6 +24,11 @@ public class WorkFlowController {
     @PostMapping(value = "/saveUpload")
     public AppResponseDto saveUpload(@RequestBody List<WorkFlowDto> dto) {
         return service.processSaveUpload(dto);
+    }
+
+    @PostMapping(value = "/uploadStatus")
+    public AppResponseDto updateStatus(@RequestBody List<UpdateStatusDto> dto) {
+        return service.processupdateStatus((UpdateStatusDto) dto);
     }
 
 }

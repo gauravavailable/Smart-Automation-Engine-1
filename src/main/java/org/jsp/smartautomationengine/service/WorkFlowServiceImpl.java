@@ -1,6 +1,7 @@
 package org.jsp.smartautomationengine.service;
 
 import org.jsp.smartautomationengine.dto.AppResponseDto;
+import org.jsp.smartautomationengine.dto.UpdateStatusDto;
 import org.jsp.smartautomationengine.dto.WorkFlowDto;
 import org.jsp.smartautomationengine.entity.WorkFlowModel;
 import org.jsp.smartautomationengine.repository.WorkFlowRepository;
@@ -18,23 +19,24 @@ public class WorkFlowServiceImpl implements WorkFlowService {
 
     @Autowired
     WorkFlowRepository repo;
+
     @Override
     public AppResponseDto processSaveUpload(List<WorkFlowDto> dto) {
         try {
 
             List<WorkFlowModel> collect = dto.stream().map(modeldata -> {
 
-                Optional<WorkFlowModel> exist = repo.findByWorkFlowCodeAndStatusFlag(modeldata.getWorkflowcode(), "DRAFT");
+                Optional<WorkFlowModel> exist = repo.findByWorkFlowCodeAndStatusFlag(
+                        modeldata.getWorkflowcode(), "DRAFT");
                 WorkFlowModel workFlowModel;
-                if(exist.isPresent()) {
+                if (exist.isPresent()) {
                     workFlowModel = exist.get();
                     workFlowModel.setSourceData(modeldata.getSourcedata());
                     workFlowModel.setTenantId(modeldata.getTendedid());
                     workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
                     workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
-                }
-                else {
+                } else {
 
                     workFlowModel = new WorkFlowModel();
                     workFlowModel.setAltkey(generateAltKey());
@@ -45,10 +47,11 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
                     workFlowModel.setWorkFlowCode(modeldata.getEntitycode());
                     workFlowModel.setWorkFlowVersion(0);
-                    workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" + workFlowModel.getWorkFlowVersion());
+                    workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" +
+                            workFlowModel.getWorkFlowVersion());
                 }
 
-                return  workFlowModel;
+                return workFlowModel;
             }).collect(Collectors.toList());
 
 
@@ -58,8 +61,32 @@ public class WorkFlowServiceImpl implements WorkFlowService {
         }
     }
 
+    @Override
+    public AppResponseDto processupdateStatus(UpdateStatusDto dto) {
+
+        Optional<WorkFlowModel> update = repo.findByWorkFlowCodeAndStatusFlagAndWorkFlowId(
+                dto.getWorkflowCode(), "DRAFT", dto.getWorkflowid());
+        if (update.isPresent()) {
+            WorkFlowModel workFlowModel = update.get();
+            workFlowModel.setStatusFlag(dto.getStatusFlag());
+            workFlowModel.setWorkFlowVersion(workFlowModel.getWorkFlowVersion()+1);
+            workFlowModel.setWorkFlowId(dto.getWorkflowid());
+
+            WorkFlowModel savedData = repo.save(workFlowModel);
+
+        }
+        else {
+
+        }
+
+
+        return null;
+    }
+
     public BigInteger generateAltKey() {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
     }
+
+
 }
 

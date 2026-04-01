@@ -36,7 +36,7 @@ public class WorkFlowModel extends BaseEntity {
     @Column(name = "work_Flow_Version")
     private Integer workFlowVersion=0;
 
-    @Column(name = "status_Flan")
+    @Column(name = "status_Flag")
     private String statusFlag = "DRAFT";
 
     @Column(name = "source_Data")
