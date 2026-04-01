@@ -9,6 +9,8 @@ import lombok.NoArgsConstructor;
 import java.util.Date;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 @MappedSuperclass
 public class BaseEntity {
     @Column(name = "created_By")

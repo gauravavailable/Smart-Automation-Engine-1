@@ -10,7 +10,7 @@ import java.util.Optional;
 @Repository
 public interface WorkFlowRepository extends JpaRepository<WorkFlowModel, BigInteger> {
 
-    public Optional<WorkFlowModel> findByWorkflowCodeAndStatusFlag(String wf, String status);
+    public Optional<WorkFlowModel> findByWorkFlowCodeAndStatusFlag(String wf, String status);
 
 }
 

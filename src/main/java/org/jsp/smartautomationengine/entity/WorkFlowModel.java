@@ -8,6 +8,8 @@ import java.math.BigInteger;
 
 @Entity
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 
 @Table(name = "workflow_model_master")
 public class WorkFlowModel extends BaseEntity {
@@ -40,6 +42,6 @@ public class WorkFlowModel extends BaseEntity {
     @Column(name = "source_Data")
     private String sourceData;
 
-    @Column(name = "unique_Field")
+    @Column(name = "unique_field")
     private String uniqueField;
 }

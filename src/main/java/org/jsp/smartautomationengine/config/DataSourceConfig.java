@@ -15,10 +15,9 @@ public class DataSourceConfig {
     @Bean
     public DataSource dataSource() {
         HikariConfig hikariConfig = new HikariConfig();
-
-        hikariConfig.setJdbcUrl(System.getenv(AppConstants.DB_URL));
-        hikariConfig.setUsername(System.getenv(AppConstants.DB_USERNAME));
-        hikariConfig.setPassword(System.getenv(AppConstants.DB_PASSWORD));
+        hikariConfig.setJdbcUrl(AppConstants.DB_URL);
+        hikariConfig.setUsername(AppConstants.DB_USERNAME);
+        hikariConfig.setPassword(AppConstants.DB_PASSWORD);
         hikariConfig.setDriverClassName("com.mysql.cj.jdbc.Driver");
         return new HikariDataSource(hikariConfig);
     }

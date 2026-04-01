@@ -10,6 +10,5 @@ public interface WorkFlowService {
 
     AppResponseDto processSaveUpload(List<WorkFlowDto> dto);
 
-    AppResponseDto findByCodeAndVersion(String id);
 
 }

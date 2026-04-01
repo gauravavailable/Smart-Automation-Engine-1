@@ -24,14 +24,14 @@ public class WorkFlowServiceImpl implements WorkFlowService {
 
             List<WorkFlowModel> collect = dto.stream().map(modeldata -> {
 
-                Optional<WorkFlowModel> exist = repo.findByWorkflowCodeAndStatusFlag(modeldata.getWorkflowcode(), "DRAFT");
+                Optional<WorkFlowModel> exist = repo.findByWorkFlowCodeAndStatusFlag(modeldata.getWorkflowcode(), "DRAFT");
                 WorkFlowModel workFlowModel;
                 if(exist.isPresent()) {
                     workFlowModel = exist.get();
                     workFlowModel.setSourceData(modeldata.getSourcedata());
                     workFlowModel.setTenantId(modeldata.getTendedid());
                     workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
-                    workFlowModel.setSourceData(modeldata.getUniquefield());
+                    workFlowModel.setUniqueField(modeldata.getUniquefield());
                     workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
                 }
                 else {
@@ -58,15 +58,8 @@ public class WorkFlowServiceImpl implements WorkFlowService {
         }
     }
 
-    @Override
-    public AppResponseDto findByCodeAndVersion(String id) {
-        return null;
-    }
-
-
     public BigInteger generateAltKey() {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
     }
 }
-
 
