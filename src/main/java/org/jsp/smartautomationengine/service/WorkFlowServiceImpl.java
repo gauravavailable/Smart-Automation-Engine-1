@@ -1,6 +1,6 @@
 package org.jsp.smartautomationengine.service;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.jsp.smartautomationengine.dto.AppResponseDto;
 import org.jsp.smartautomationengine.dto.UpdateStatusDto;
 import org.jsp.smartautomationengine.dto.WorkFlowDto;
@@ -50,7 +50,7 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                     workFlowModel.setTenantId(modeldata.getTendedid());
                     workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
-                    workFlowModel.setEntitycode(modeldata.getEntitycode());
+                    workFlowModel.setEntityCode(modeldata.getEntitycode());
                     workFlowModel.setWorkFlowVersion(0);
                     workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" +
                             workFlowModel.getWorkFlowVersion());
@@ -65,6 +65,7 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
     }
+
     @Transactional
     @Override
     public AppResponseDto processUpdateStatus(UpdateStatusDto dto) {
@@ -75,6 +76,9 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                 repo.save(active);
             }
             WorkFlowModel draft = repo.findWithLock(dto.getWorkflowCode(), "DRAFT");
+            if (draft == null) {
+                return new AppResponseDto("404", "Draft workflow not found", "failure", null);
+            }
             draft.setStatusFlag("ACTIVE");
             BigInteger bigInteger = repo.maxVersion(dto.getWorkflowCode());
             logger.debug(" maxVersion:{}", bigInteger);
@@ -83,13 +87,11 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             repo.save(draft);
             return new AppResponseDto("200", null, "success", null);
         } catch (Exception e) {
-            return new AppResponseDto("500", e.getMessage(), "failure", null);
+            throw new RuntimeException(e.getMessage());
         }
     }
 
     public BigInteger generateAltKey() {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
-
-
     }
 }

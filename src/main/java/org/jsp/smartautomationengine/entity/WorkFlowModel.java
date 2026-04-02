@@ -18,8 +18,8 @@ public class WorkFlowModel extends BaseEntity {
     @Column(name = "alt_key")
     private BigInteger altkey;
 
-    @Column(name = "entity_code")
-    private String entitycode;
+    @Column(name = "entity_Code")
+    private String entityCode;
 
     @Column(name = "work_Flow_Name")
     private String workFlowName;
