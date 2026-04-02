@@ -21,14 +21,17 @@ public class WorkFlowController {
     @Autowired
     WorkFlowServiceImpl service;
 
+
     @PostMapping(value = "/saveUpload")
     public AppResponseDto saveUpload(@RequestBody List<WorkFlowDto> dto) {
         return service.processSaveUpload(dto);
     }
 
     @PostMapping(value = "/uploadStatus")
-    public AppResponseDto updateStatus(@RequestBody List<UpdateStatusDto> dto) {
-        return service.processupdateStatus((UpdateStatusDto) dto);
+    public AppResponseDto updateStatus(@RequestBody UpdateStatusDto dto) {
+        return service.processUpdateStatus(dto);
     }
 
 }
+
+// EFk

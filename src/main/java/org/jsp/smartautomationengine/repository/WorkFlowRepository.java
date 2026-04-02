@@ -1,7 +1,11 @@
 package org.jsp.smartautomationengine.repository;
 
+import jakarta.persistence.LockModeType;
 import org.jsp.smartautomationengine.entity.WorkFlowModel;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigInteger;
@@ -12,7 +16,14 @@ public interface WorkFlowRepository extends JpaRepository<WorkFlowModel, BigInte
 
     public Optional<WorkFlowModel> findByWorkFlowCodeAndStatusFlag(String wf, String status);
 
-    public Optional<WorkFlowModel> findByWorkFlowCodeAndStatusFlagAndWorkFlowId(String wf, String status,  String Id);
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT w FROM WorkFlowModel w WHERE w.workFlowCode = :code AND w.statusFlag = :status")
+    WorkFlowModel findWithLock(@Param("code") String code,
+                               @Param("status") String status);
+
+    @Query(value = "SELECT MAX(work_Flow_Version) FROM workflow_model_master\n" +
+            "WHERE work_Flow_Code =: workFlowCode", nativeQuery = true)
+    public BigInteger maxVersion(String workFlowCode);
 
 }
 

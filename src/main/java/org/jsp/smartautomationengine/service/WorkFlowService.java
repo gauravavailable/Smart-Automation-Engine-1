@@ -11,6 +11,6 @@ public interface WorkFlowService {
 
     AppResponseDto processSaveUpload(List<WorkFlowDto> dto);
 
-    AppResponseDto processupdateStatus(UpdateStatusDto dto);
+    AppResponseDto processUpdateStatus(UpdateStatusDto dto);
 
 }

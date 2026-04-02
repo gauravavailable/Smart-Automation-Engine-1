@@ -1,10 +1,13 @@
 package org.jsp.smartautomationengine.service;
 
+import jakarta.transaction.Transactional;
 import org.jsp.smartautomationengine.dto.AppResponseDto;
 import org.jsp.smartautomationengine.dto.UpdateStatusDto;
 import org.jsp.smartautomationengine.dto.WorkFlowDto;
 import org.jsp.smartautomationengine.entity.WorkFlowModel;
 import org.jsp.smartautomationengine.repository.WorkFlowRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +19,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class WorkFlowServiceImpl implements WorkFlowService {
+
+    public static final Logger logger = LoggerFactory.getLogger(WorkFlowServiceImpl.class);
 
     @Autowired
     WorkFlowRepository repo;
@@ -45,7 +50,7 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                     workFlowModel.setTenantId(modeldata.getTendedid());
                     workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
-                    workFlowModel.setWorkFlowCode(modeldata.getEntitycode());
+                    workFlowModel.setEntitycode(modeldata.getEntitycode());
                     workFlowModel.setWorkFlowVersion(0);
                     workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" +
                             workFlowModel.getWorkFlowVersion());
@@ -60,33 +65,31 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
     }
-
+    @Transactional
     @Override
-    public AppResponseDto processupdateStatus(UpdateStatusDto dto) {
-
-        Optional<WorkFlowModel> update = repo.findByWorkFlowCodeAndStatusFlagAndWorkFlowId(
-                dto.getWorkflowCode(), "DRAFT", dto.getWorkflowid());
-        if (update.isPresent()) {
-            WorkFlowModel workFlowModel = update.get();
-            workFlowModel.setStatusFlag(dto.getStatusFlag());
-            workFlowModel.setWorkFlowVersion(workFlowModel.getWorkFlowVersion()+1);
-            workFlowModel.setWorkFlowId(dto.getWorkflowid());
-
-            WorkFlowModel savedData = repo.save(workFlowModel);
-
+    public AppResponseDto processUpdateStatus(UpdateStatusDto dto) {
+        try {
+            WorkFlowModel active = repo.findWithLock(dto.getWorkflowCode(), "ACTIVE");
+            if (active != null) {
+                active.setStatusFlag("INACTIVE");
+                repo.save(active);
+            }
+            WorkFlowModel draft = repo.findWithLock(dto.getWorkflowCode(), "DRAFT");
+            draft.setStatusFlag("ACTIVE");
+            BigInteger bigInteger = repo.maxVersion(dto.getWorkflowCode());
+            logger.debug(" maxVersion:{}", bigInteger);
+            draft.setWorkFlowVersion(Integer.valueOf(String.valueOf(bigInteger)) + 1);
+            draft.setWorkFlowId(draft.getWorkFlowCode() + "_" + draft.getWorkFlowVersion());
+            repo.save(draft);
+            return new AppResponseDto("200", null, "success", null);
+        } catch (Exception e) {
+            return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
-        else {
-
-        }
-
-
-        return null;
     }
 
     public BigInteger generateAltKey() {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
+
+
     }
-
-
 }
-
