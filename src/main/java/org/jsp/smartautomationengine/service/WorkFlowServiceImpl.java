@@ -1,5 +1,6 @@
 package org.jsp.smartautomationengine.service;
 
+import org.jsp.smartautomationengine.entity.NodeModel;
 import org.springframework.transaction.annotation.Transactional;
 import org.jsp.smartautomationengine.dto.AppResponseDto;
 import org.jsp.smartautomationengine.dto.UpdateStatusDto;
@@ -10,7 +11,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.xml.sax.InputSource;
 
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
+import java.io.StringReader;
 import java.math.BigInteger;
 import java.util.List;
 import java.util.Optional;
@@ -89,6 +94,22 @@ public class WorkFlowServiceImpl implements WorkFlowService {
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());
         }
+    }
+
+    public List<NodeModel> getNodeList(String xml){
+        try {
+            SAXParserFactory factory = SAXParserFactory.newInstance();
+            SAXParser saxParser = factory.newSAXParser();
+
+            BPMNHandler handler = new BPMNHandler();
+            saxParser.parse(new InputSource(new StringReader(xml)), handler);
+
+            return handler.getNodes();
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error parsing XML", e);
+        }
+
     }
 
     public BigInteger generateAltKey() {
