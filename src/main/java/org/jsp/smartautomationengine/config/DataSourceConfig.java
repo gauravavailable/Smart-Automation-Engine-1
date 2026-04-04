@@ -9,6 +9,9 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 
 import javax.sql.DataSource;
+import java.util.HashMap;
+import java.util.Map;
+
 @Configuration
 public class DataSourceConfig {
 
@@ -29,6 +32,10 @@ public class DataSourceConfig {
         emf.setDataSource(dataSource());
         emf.setPackagesToScan("org.jsp.smartautomationengine.entity");
         emf.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+        Map<String, Object> props = new HashMap<>();
+        props.put("hibernate.hbm2ddl.auto", "update");
+        props.put("hibernate.show_sql", true);
+        emf.setJpaPropertyMap(props);
         return emf;
     }
 

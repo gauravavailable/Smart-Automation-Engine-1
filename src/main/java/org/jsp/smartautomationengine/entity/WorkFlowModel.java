@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.math.BigInteger;
+import java.util.List;
 
 @Entity
 @Data
@@ -44,4 +45,7 @@ public class WorkFlowModel extends BaseEntity {
 
     @Column(name = "unique_field")
     private String uniqueField;
+
+    @Transient
+    private List<NodeModel> nodeProperties;
 }

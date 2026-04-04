@@ -1,6 +1,7 @@
 package org.jsp.smartautomationengine.service;
 
 import org.jsp.smartautomationengine.entity.NodeModel;
+import org.jsp.smartautomationengine.repository.NodeRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.jsp.smartautomationengine.dto.AppResponseDto;
 import org.jsp.smartautomationengine.dto.UpdateStatusDto;
@@ -29,6 +30,9 @@ public class WorkFlowServiceImpl implements WorkFlowService {
 
     @Autowired
     WorkFlowRepository repo;
+
+    @Autowired
+    NodeRepository nodeRepository;
 
     @Override
     public AppResponseDto processSaveUpload(List<WorkFlowDto> dto) {
@@ -81,22 +85,27 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                 repo.save(active);
             }
             WorkFlowModel draft = repo.findWithLock(dto.getWorkflowCode(), "DRAFT");
-            if (draft == null) {
-                return new AppResponseDto("404", "Draft workflow not found", "failure", null);
-            }
             draft.setStatusFlag("ACTIVE");
             BigInteger bigInteger = repo.maxVersion(dto.getWorkflowCode());
             logger.debug(" maxVersion:{}", bigInteger);
             draft.setWorkFlowVersion(Integer.valueOf(String.valueOf(bigInteger)) + 1);
             draft.setWorkFlowId(draft.getWorkFlowCode() + "_" + draft.getWorkFlowVersion());
+
+            List<NodeModel> nodeModels = getNodeList(draft.getSourceData());
+
+            nodeRepository.saveAll(nodeModels);
+
             repo.save(draft);
+
+
             return new AppResponseDto("200", null, "success", null);
         } catch (Exception e) {
-            throw new RuntimeException(e.getMessage());
+            return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
     }
 
-    public List<NodeModel> getNodeList(String xml){
+
+    public List<NodeModel> getNodeList(String xml) {
         try {
             SAXParserFactory factory = SAXParserFactory.newInstance();
             SAXParser saxParser = factory.newSAXParser();
@@ -110,9 +119,14 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             throw new RuntimeException("Error parsing XML", e);
         }
 
+
     }
 
     public BigInteger generateAltKey() {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
     }
 }
+
+
+
+

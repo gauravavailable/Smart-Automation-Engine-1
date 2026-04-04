@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class UpdateStatusDto {
 
-    private String workflowid;
+    private String workflowId;
     private String workflowCode;
     private String statusFlag;
 }

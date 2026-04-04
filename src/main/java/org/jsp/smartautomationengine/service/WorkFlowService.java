@@ -13,4 +13,6 @@ public interface WorkFlowService {
 
     AppResponseDto processUpdateStatus(UpdateStatusDto dto);
 
+//    AppResponseDto getWorkflowByWorkFlowIdAndTenantId(String WorkFlowId,String tenantId);
+
 }
