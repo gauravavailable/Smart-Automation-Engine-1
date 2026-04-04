@@ -37,9 +37,7 @@ public class WorkFlowServiceImpl implements WorkFlowService {
     @Override
     public AppResponseDto processSaveUpload(List<WorkFlowDto> dto) {
         try {
-
             List<WorkFlowModel> collect = dto.stream().map(modeldata -> {
-
                 Optional<WorkFlowModel> exist = repo.findByWorkFlowCodeAndStatusFlag(
                         modeldata.getWorkflowcode(), "DRAFT");
                 WorkFlowModel workFlowModel;
@@ -51,7 +49,6 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
                     workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
                 } else {
-
                     workFlowModel = new WorkFlowModel();
                     workFlowModel.setAltkey(generateAltKey());
                     workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
@@ -61,14 +58,10 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
                     workFlowModel.setEntityCode(modeldata.getEntitycode());
                     workFlowModel.setWorkFlowVersion(0);
-                    workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" +
-                            workFlowModel.getWorkFlowVersion());
+                    workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" + workFlowModel.getWorkFlowVersion());
                 }
-
                 return workFlowModel;
             }).collect(Collectors.toList());
-
-
             return new AppResponseDto("200", null, "Sucess", repo.saveAll(collect));
         } catch (Exception e) {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
@@ -90,43 +83,28 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             logger.debug(" maxVersion:{}", bigInteger);
             draft.setWorkFlowVersion(Integer.valueOf(String.valueOf(bigInteger)) + 1);
             draft.setWorkFlowId(draft.getWorkFlowCode() + "_" + draft.getWorkFlowVersion());
-
             List<NodeModel> nodeModels = getNodeList(draft.getSourceData());
-
             nodeRepository.saveAll(nodeModels);
-
             repo.save(draft);
-
-
             return new AppResponseDto("200", null, "success", null);
         } catch (Exception e) {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
     }
 
-
     public List<NodeModel> getNodeList(String xml) {
         try {
             SAXParserFactory factory = SAXParserFactory.newInstance();
             SAXParser saxParser = factory.newSAXParser();
-
             BPMNHandler handler = new BPMNHandler();
             saxParser.parse(new InputSource(new StringReader(xml)), handler);
-
             return handler.getNodes();
-
         } catch (Exception e) {
             throw new RuntimeException("Error parsing XML", e);
         }
-
-
     }
 
     public BigInteger generateAltKey() {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
     }
 }
-
-
-
-
