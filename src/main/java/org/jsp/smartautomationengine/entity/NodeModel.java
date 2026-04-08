@@ -10,19 +10,18 @@ import org.jsp.smartautomationengine.service.MapToJsonConverter;
 import java.math.BigInteger;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
-// sax parser
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-
 @Table(name = "sa_wf_node")
 public class NodeModel extends BaseEntity {
 
     @Id
     @Column(name = "alt_key")
-    private BigInteger altKey;
+    private BigInteger altKey = generateAltKey();
 
     @Column(name = "node_id")
     private String nodeId;
@@ -36,18 +35,10 @@ public class NodeModel extends BaseEntity {
     @Column(name = "workflow_Id")
     private String workflowId;
 
-//    @Column(name = "incoming_node")
-//    private List<String> incomingNode;
-//
-//    @Column(name = "outgoing_node")
-//    private List<String> outgoingNode;
-//
-//    @Column(name = "node_Properties")
-//    private Map<String, String> nodeProperties;
-
     @Convert(converter = ListToJsonConverter.class)
     @Column(name = "outgoing_nodes", columnDefinition = "TEXT")
     private List<String> outgoingNodes;
+
     @Convert(converter = ListToJsonConverter.class)
     @Column(name = "incoming_nodes", columnDefinition = "TEXT")
     private List<String> incomingNodes;
@@ -56,4 +47,8 @@ public class NodeModel extends BaseEntity {
     @Column(name = "node_properties", columnDefinition = "TEXT")
     private Map<String, String> nodeProperties;
 
+    public BigInteger generateAltKey() {
+        return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
+    }
 }
+

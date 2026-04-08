@@ -12,6 +12,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @MappedSuperclass
+
 public class BaseEntity {
     @Column(name = "created_By")
     private String createdBy;

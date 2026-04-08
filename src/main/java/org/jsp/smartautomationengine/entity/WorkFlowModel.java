@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import java.math.BigInteger;
 import java.util.List;
 
@@ -11,7 +12,6 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-
 @Table(name = "workflow_model_master")
 public class WorkFlowModel extends BaseEntity {
 
@@ -35,12 +35,12 @@ public class WorkFlowModel extends BaseEntity {
     private String tenantId;
 
     @Column(name = "work_Flow_Version")
-    private Integer workFlowVersion=0;
+    private Integer workFlowVersion = 0;
 
     @Column(name = "status_Flag")
     private String statusFlag = "DRAFT";
 
-    @Column(name = "source_Data")
+    @Column(name = "source_Data", columnDefinition = "LONGTEXT")
     private String sourceData;
 
     @Column(name = "unique_field")
@@ -49,3 +49,4 @@ public class WorkFlowModel extends BaseEntity {
     @Transient
     private List<NodeModel> nodeProperties;
 }
+

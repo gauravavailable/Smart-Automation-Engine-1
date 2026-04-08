@@ -1,39 +1,56 @@
 package org.jsp.smartautomationengine.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.jsp.smartautomationengine.service.ListToJsonConverter;
+import org.jsp.smartautomationengine.service.ListToNodeConfigConverter;
 import org.jsp.smartautomationengine.service.MapToJsonConverter;
 
+import java.math.BigInteger;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Data
+@Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "sa_node_config")
 public class NodeConfig {
     @Id
+    @Column(name = "alt_key")
+    private BigInteger altKey = generateAltKey();
+
     @Column(name = "node_Id")
     private String nodeId;
 
     @Column(name = "node_Type")
     private String nodeType;
 
-    @Convert(converter = ListToJsonConverter.class)
-    @Column(name = "incoming_Node", columnDefinition = "TEXT")
-    private List<NodeConfig> incomingNode;
-
-    @Convert(converter = ListToJsonConverter.class)
-    @Column(name = "outgoing_Node", columnDefinition = "TEXT")
-    private List<NodeConfig> outgoingNode;
-
     @Convert(converter = MapToJsonConverter.class)
     @Column(name = "node_properties", columnDefinition = "TEXT")
     private Map<String, String> nodeProperties;
+
+    @Column(name = "is_start_node")
+    private Boolean isStartNode;
+    @Column(name = "is_end_node")
+    private Boolean isEndNode;
+
+    @JsonIgnore
+    @Convert(converter = ListToNodeConfigConverter.class)
+    @Column(name = "incoming_Node")
+    private List<NodeConfig> incomingNode;
+
+    @JsonIgnore
+    @Convert(converter = ListToNodeConfigConverter.class)
+    @Column(name = "outgoing_Node")
+    private List<NodeConfig> outgoingNode;
+
+    public BigInteger generateAltKey() {
+        return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
+    }
 }
+

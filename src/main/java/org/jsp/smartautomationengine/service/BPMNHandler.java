@@ -16,6 +16,13 @@ public class BPMNHandler extends DefaultHandler {
 
     private NodeModel currentNode;
     private String currentElement;
+    private String workflowCode;
+    private String tenantId;
+
+    public BPMNHandler(String workflowCode, String tenantId) {
+        this.workflowCode = workflowCode;
+        this.tenantId = tenantId;
+    }
 
     public List<NodeModel> getNodes() {
         return nodes;

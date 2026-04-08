@@ -17,14 +17,12 @@ public interface WorkFlowRepository extends JpaRepository<WorkFlowModel, BigInte
     public Optional<WorkFlowModel> findByWorkFlowCodeAndStatusFlag(String wf, String status);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT w FROM WorkFlowModel w WHERE w.workFlowCode = :code AND w.statusFlag = :status")
+    @Query("SELECT w FROM WorkFlowModel w WHERE w.workFlowCode=:code AND w.statusFlag=:status")
     WorkFlowModel findWithLock(@Param("code") String code,
-                                         @Param("status") String status);
+                               @Param("status") String status);
 
-    @Query(value = "SELECT MAX(work_Flow_Version) FROM workflow_model_master WHERE work_Flow_Code = :workFlowCode", nativeQuery = true)
+    @Query(value = "SELECT MAX(work_Flow_Version) FROM workflow_model_master WHERE work_Flow_Code=:workFlowCode", nativeQuery = true)
     public BigInteger maxVersion(@Param("workFlowCode") String workFlowCode);
 
-    public WorkFlowModel getWorkFlowByWorkFlowIdAndTenantId(String workFlowId, String tenantId){
-
-    }
+    public WorkFlowModel findByWorkflowIDAndTenantID(String wfId,String tId);
 }

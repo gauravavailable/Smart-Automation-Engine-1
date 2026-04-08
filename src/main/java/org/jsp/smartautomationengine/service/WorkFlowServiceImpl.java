@@ -1,6 +1,8 @@
 package org.jsp.smartautomationengine.service;
 
+import org.jsp.smartautomationengine.entity.NodeConfig;
 import org.jsp.smartautomationengine.entity.NodeModel;
+import org.jsp.smartautomationengine.repository.NodeConfigRepo;
 import org.jsp.smartautomationengine.repository.NodeRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.jsp.smartautomationengine.dto.AppResponseDto;
@@ -33,6 +35,12 @@ public class WorkFlowServiceImpl implements WorkFlowService {
 
     @Autowired
     NodeRepository nodeRepository;
+
+    @Autowired
+    NodeConfigBuilder nodeConfigBuilder;
+
+    @Autowired
+    NodeConfigRepo nodeConfigRepo;
 
     @Override
     public AppResponseDto processSaveUpload(List<WorkFlowDto> dto) {
@@ -83,24 +91,34 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             logger.debug(" maxVersion:{}", bigInteger);
             draft.setWorkFlowVersion(Integer.valueOf(String.valueOf(bigInteger)) + 1);
             draft.setWorkFlowId(draft.getWorkFlowCode() + "_" + draft.getWorkFlowVersion());
-            List<NodeModel> nodeModels = getNodeList(draft.getSourceData());
-            nodeRepository.saveAll(nodeModels);
             repo.save(draft);
+            List<NodeModel> nodeList = parse(draft.getSourceData(), draft.getWorkFlowId(), draft.getTenantId());
+            nodeRepository.saveAll(nodeList);
+            WorkFlowModel flowModel = getWorkflowbyIdandtId(draft.getWorkFlowId(), draft.getTenantId());
+            List<NodeConfig> nodeConfig = nodeConfigBuilder.getNodeConfig(flowModel.getNodeProperties());
+            nodeConfigRepo.saveAll(nodeConfig);
             return new AppResponseDto("200", null, "success", null);
         } catch (Exception e) {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
     }
 
-    public List<NodeModel> getNodeList(String xml) {
+    public WorkFlowModel getWorkflowbyIdandtId(String wfId, String tID) {
+        WorkFlowModel byWorkflowIDAndTenantID = repo.findByWorkflowIDAndTenantID(wfId, tID);
+        List<NodeModel> nodeModelList = nodeRepository.findByWorkflowIDAndTenantID(wfId, tID);
+        byWorkflowIDAndTenantID.setNodeProperties(nodeModelList);
+        return byWorkflowIDAndTenantID;
+    }
+
+    public List<NodeModel> parse(String xml, String workflowCode, String tenantId) {
         try {
             SAXParserFactory factory = SAXParserFactory.newInstance();
             SAXParser saxParser = factory.newSAXParser();
-            BPMNHandler handler = new BPMNHandler();
+            BPMNHandler handler = new BPMNHandler(workflowCode, tenantId);
             saxParser.parse(new InputSource(new StringReader(xml)), handler);
             return handler.getNodes();
         } catch (Exception e) {
-            throw new RuntimeException("Error parsing XML", e);
+            throw new RuntimeException("Error parsing BPMN XML", e);
         }
     }
 

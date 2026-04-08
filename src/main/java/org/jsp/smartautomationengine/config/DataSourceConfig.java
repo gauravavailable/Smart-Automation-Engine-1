@@ -45,5 +45,4 @@ public class DataSourceConfig {
         txManager.setEntityManagerFactory(entityManagerFactory().getObject());
         return txManager;
     }
-
 }
