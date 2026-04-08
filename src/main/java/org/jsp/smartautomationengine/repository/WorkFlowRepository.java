@@ -24,5 +24,5 @@ public interface WorkFlowRepository extends JpaRepository<WorkFlowModel, BigInte
     @Query(value = "SELECT MAX(work_Flow_Version) FROM workflow_model_master WHERE work_Flow_Code=:workFlowCode", nativeQuery = true)
     public BigInteger maxVersion(@Param("workFlowCode") String workFlowCode);
 
-    public WorkFlowModel findByWorkflowIDAndTenantID(String wfId,String tId);
+    WorkFlowModel findByWorkFlowIdAndTenantId(String workFlowId, String tenantId);
 }

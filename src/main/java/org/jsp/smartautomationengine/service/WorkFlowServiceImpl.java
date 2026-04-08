@@ -104,8 +104,8 @@ public class WorkFlowServiceImpl implements WorkFlowService {
     }
 
     public WorkFlowModel getWorkflowbyIdandtId(String wfId, String tID) {
-        WorkFlowModel byWorkflowIDAndTenantID = repo.findByWorkflowIDAndTenantID(wfId, tID);
-        List<NodeModel> nodeModelList = nodeRepository.findByWorkflowIDAndTenantID(wfId, tID);
+        WorkFlowModel byWorkflowIDAndTenantID = repo.findByWorkFlowIdAndTenantId(wfId, tID);
+        List<NodeModel> nodeModelList = nodeRepository.findByWorkflowIdAndTenantId(wfId, tID);
         byWorkflowIDAndTenantID.setNodeProperties(nodeModelList);
         return byWorkflowIDAndTenantID;
     }
