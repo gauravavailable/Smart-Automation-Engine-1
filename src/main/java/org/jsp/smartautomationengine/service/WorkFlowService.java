@@ -13,5 +13,5 @@ public interface WorkFlowService {
 
     AppResponseDto processUpdateStatus(UpdateStatusDto dto);
 
-
+    AppResponseDto processDeleteStatus(String id);
 }

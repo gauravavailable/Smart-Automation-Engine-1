@@ -89,7 +89,7 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             draft.setStatusFlag("ACTIVE");
             BigInteger bigInteger = repo.maxVersion(dto.getWorkflowCode());
             logger.debug(" maxVersion:{}", bigInteger);
-            draft.setWorkFlowVersion(Integer.valueOf(String.valueOf(bigInteger)) + 1);
+            draft.setWorkFlowVersion(Integer.parseInt(String.valueOf(bigInteger)) + 1);
             draft.setWorkFlowId(draft.getWorkFlowCode() + "_" + draft.getWorkFlowVersion());
             repo.save(draft);
             List<NodeModel> nodeList = parse(draft.getSourceData(), draft.getWorkFlowId(), draft.getTenantId());
@@ -101,6 +101,11 @@ public class WorkFlowServiceImpl implements WorkFlowService {
         } catch (Exception e) {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
+    }
+
+    @Override
+    public AppResponseDto processDeleteStatus(String id) {
+        return null;
     }
 
     public WorkFlowModel getWorkflowbyIdandtId(String wfId, String tID) {

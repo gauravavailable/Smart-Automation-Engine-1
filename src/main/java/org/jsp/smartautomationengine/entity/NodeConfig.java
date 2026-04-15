@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jsp.smartautomationengine.service.ListToJsonConverter;
 import org.jsp.smartautomationengine.service.ListToNodeConfigConverter;
 import org.jsp.smartautomationengine.service.MapToJsonConverter;
 
@@ -30,14 +29,15 @@ public class NodeConfig {
     @Column(name = "node_Type")
     private String nodeType;
 
+    @Column(name = "is_start_node")
+    private Boolean isStartNode;
+
+    @Column(name = "is_end_node")
+    private Boolean isEndNode;
+
     @Convert(converter = MapToJsonConverter.class)
     @Column(name = "node_properties", columnDefinition = "TEXT")
     private Map<String, String> nodeProperties;
-
-    @Column(name = "is_start_node")
-    private Boolean isStartNode;
-    @Column(name = "is_end_node")
-    private Boolean isEndNode;
 
     @JsonIgnore
     @Convert(converter = ListToNodeConfigConverter.class)
