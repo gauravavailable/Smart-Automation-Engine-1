@@ -94,7 +94,7 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             repo.save(draft);
             List<NodeModel> nodeList = parse(draft.getSourceData(), draft.getWorkFlowId(), draft.getTenantId());
             nodeRepository.saveAll(nodeList);
-            WorkFlowModel flowModel = getWorkflowbyIdandtId(draft.getWorkFlowId(), draft.getTenantId());
+            WorkFlowModel flowModel = getWorkflowbyIdAndtId(draft.getWorkFlowId(), draft.getTenantId());
             List<NodeConfig> nodeConfig = nodeConfigBuilder.getNodeConfig(flowModel.getNodeProperties());
             nodeConfigRepo.saveAll(nodeConfig);
             return new AppResponseDto("200", null, "success", null);
@@ -103,16 +103,16 @@ public class WorkFlowServiceImpl implements WorkFlowService {
         }
     }
 
-    @Override
-    public AppResponseDto processDeleteStatus(String id) {
-        return null;
-    }
-
-    public WorkFlowModel getWorkflowbyIdandtId(String wfId, String tID) {
+    public WorkFlowModel getWorkflowbyIdAndtId(String wfId, String tID) {
         WorkFlowModel byWorkflowIDAndTenantID = repo.findByWorkFlowIdAndTenantId(wfId, tID);
         List<NodeModel> nodeModelList = nodeRepository.findByWorkflowIdAndTenantId(wfId, tID);
         byWorkflowIDAndTenantID.setNodeProperties(nodeModelList);
         return byWorkflowIDAndTenantID;
+    }
+
+    @Override
+    public AppResponseDto processDeleteStatus(String id) {
+        return null;
     }
 
     public List<NodeModel> parse(String xml, String workflowCode, String tenantId) {
@@ -131,3 +131,16 @@ public class WorkFlowServiceImpl implements WorkFlowService {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
     }
 }
+
+
+
+//datamanagerservice--- db operation (jdbc template )
+//-- getSingleTransactionData(entityname,selectfield,queryfield,queryfieldvalue,tenantId)
+
+//    -- boolean executeNode(workflowtransactioncontext,nodeexecutioncontext)
+//            NodeImplentation  (fasset)
+//    --
+
+//    --
+
+

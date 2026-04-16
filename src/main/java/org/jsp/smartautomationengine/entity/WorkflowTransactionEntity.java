@@ -44,7 +44,6 @@ public class WorkflowTransactionEntity extends BaseEntity implements Cloneable {
     public WorkflowTransactionEntity clone() {
         try {
             WorkflowTransactionEntity clone = (WorkflowTransactionEntity) super.clone();
-
             return clone;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
