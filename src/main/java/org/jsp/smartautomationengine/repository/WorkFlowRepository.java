@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigInteger;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -25,4 +26,6 @@ public interface WorkFlowRepository extends JpaRepository<WorkFlowModel, BigInte
     public BigInteger maxVersion(@Param("workFlowCode") String workFlowCode);
 
     WorkFlowModel findByWorkFlowIdAndTenantId(String workFlowId, String tenantId);
+
+    List<WorkFlowModel> findByWorkFlowId(String workFlowId);
 }

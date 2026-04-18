@@ -18,7 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "sa_node_config")
-public class NodeConfig {
+public class NodeConfig implements Cloneable {
     @Id
     @Column(name = "alt_key")
     private BigInteger altKey = generateAltKey();
@@ -51,6 +51,16 @@ public class NodeConfig {
 
     public BigInteger generateAltKey() {
         return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
+    }
+
+    @Override
+    public NodeConfig clone() {
+        try {
+            NodeConfig clone = (NodeConfig) super.clone();
+            return clone;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
     }
 }
 

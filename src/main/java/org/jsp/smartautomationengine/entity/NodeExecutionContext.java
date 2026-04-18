@@ -3,12 +3,10 @@ package org.jsp.smartautomationengine.entity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.stereotype.Component;
 
 import java.util.*;
 
 @Data
-@Component
 @AllArgsConstructor
 @NoArgsConstructor
 public class NodeExecutionContext implements Cloneable {
@@ -57,5 +55,4 @@ public class NodeExecutionContext implements Cloneable {
             throw new AssertionError();
         }
     }
-
 }

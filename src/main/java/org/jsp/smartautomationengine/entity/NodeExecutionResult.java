@@ -5,52 +5,19 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
-
 @Component
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class NodeExecutionResult implements Cloneable {
+    private Boolean executionResult;
     private String executionStatus;
-    private NodeConfig currentNodeConfig;
-    private NodeConfig previousExecutedNodeConfig;
-    private List<NodeConfig> nextExecutedNodeConfig;
-    private Date executionStart;
-    private Date executionEnd;
-    private WorkFlowModel workFlowModel;
-    private WorkflowTransactionEntity workflowTransactionEntity;
-    private Map<String, Object> transactionDataMap;
-    private NodeExecutionResult nodeExecutionResult;
+    private String remarks;
 
     @Override
-    public NodeExecutionContext clone() {
+    public NodeExecutionResult clone() {
         try {
-            NodeExecutionContext clone = (NodeExecutionContext) super.clone();
-
-            clone.currentNodeConfig = this.currentNodeConfig != null ? this.currentNodeConfig.clone() : null;
-            clone.previousExecutedNodeConfig = this.previousExecutedNodeConfig != null ? this.previousExecutedNodeConfig.clone() : null;
-
-            if (this.nextExecutedNodeConfig != null) {
-                clone.nextExecutedNodeConfig = new ArrayList<>();
-                for (NodeConfig node : this.nextExecutedNodeConfig) {
-                    clone.nextExecutedNodeConfig.add(node != null ? node.clone() : null);
-                }
-            }
-
-            clone.executionStart = this.executionStart != null ? (Date) this.executionStart.clone() : null;
-            clone.executionEnd = this.executionEnd != null ? (Date) this.executionEnd.clone() : null;
-
-            clone.workFlowModel = this.workFlowModel != null ? this.workFlowModel.clone() : null;
-            clone.workflowTransactionEntity = this.workflowTransactionEntity != null
-                    ? this.workflowTransactionEntity.clone() : null;
-
-            clone.transactionDataMap = this.transactionDataMap != null
-                    ? new HashMap<>(this.transactionDataMap)
-                    : null;
-            clone.nodeExectionResult = this.nodeExecutionResult != null
-                    ? this.nodeExecutionResult.clone()
-                    : null;
+            NodeExecutionResult clone = (NodeExecutionResult) super.clone();
 
             return clone;
         } catch (CloneNotSupportedException e) {

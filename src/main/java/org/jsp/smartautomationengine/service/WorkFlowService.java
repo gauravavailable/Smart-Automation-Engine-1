@@ -6,12 +6,10 @@ import org.jsp.smartautomationengine.dto.WorkFlowDto;
 
 import java.util.List;
 
-
 public interface WorkFlowService {
 
     AppResponseDto processSaveUpload(List<WorkFlowDto> dto);
 
     AppResponseDto processUpdateStatus(UpdateStatusDto dto);
 
-    AppResponseDto processDeleteStatus(String id);
 }

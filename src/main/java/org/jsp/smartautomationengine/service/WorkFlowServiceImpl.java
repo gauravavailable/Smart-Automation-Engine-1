@@ -27,18 +27,13 @@ import java.util.stream.Collectors;
 
 @Service
 public class WorkFlowServiceImpl implements WorkFlowService {
-
-    public static final Logger logger = LoggerFactory.getLogger(WorkFlowServiceImpl.class);
-
     @Autowired
     WorkFlowRepository repo;
-
+    Logger logger = LoggerFactory.getLogger(WorkFlowServiceImpl.class);
     @Autowired
-    NodeRepository nodeRepository;
-
+    NodeRepository nodeRepo;
     @Autowired
     NodeConfigBuilder nodeConfigBuilder;
-
     @Autowired
     NodeConfigRepo nodeConfigRepo;
 
@@ -46,8 +41,8 @@ public class WorkFlowServiceImpl implements WorkFlowService {
     public AppResponseDto processSaveUpload(List<WorkFlowDto> dto) {
         try {
             List<WorkFlowModel> collect = dto.stream().map(modeldata -> {
-                Optional<WorkFlowModel> exist = repo.findByWorkFlowCodeAndStatusFlag(
-                        modeldata.getWorkflowcode(), "DRAFT");
+
+                Optional<WorkFlowModel> exist = repo.findByWorkFlowCodeAndStatusFlag(modeldata.getWorkflowcode(), "DRAFT");
                 WorkFlowModel workFlowModel;
                 if (exist.isPresent()) {
                     workFlowModel = exist.get();
@@ -55,7 +50,7 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                     workFlowModel.setTenantId(modeldata.getTendedid());
                     workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
-                    workFlowModel.setWorkFlowCode(modeldata.getWorkflowcode());
+                    workFlowModel.setEntityCode(modeldata.getEntitycode());
                 } else {
                     workFlowModel = new WorkFlowModel();
                     workFlowModel.setAltkey(generateAltKey());
@@ -65,11 +60,12 @@ public class WorkFlowServiceImpl implements WorkFlowService {
                     workFlowModel.setWorkFlowName(modeldata.getWorkflowname());
                     workFlowModel.setUniqueField(modeldata.getUniquefield());
                     workFlowModel.setEntityCode(modeldata.getEntitycode());
-                    workFlowModel.setWorkFlowVersion(0);
-                    workFlowModel.setWorkFlowId(modeldata.getEntitycode() + "_" + workFlowModel.getWorkFlowVersion());
+                    workFlowModel.setWorkFlowId(modeldata.getWorkflowcode() + "_" + workFlowModel.getWorkFlowVersion());
                 }
                 return workFlowModel;
             }).collect(Collectors.toList());
+
+
             return new AppResponseDto("200", null, "Sucess", repo.saveAll(collect));
         } catch (Exception e) {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
@@ -89,30 +85,33 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             draft.setStatusFlag("ACTIVE");
             BigInteger bigInteger = repo.maxVersion(dto.getWorkflowCode());
             logger.debug(" maxVersion:{}", bigInteger);
-            draft.setWorkFlowVersion(Integer.parseInt(String.valueOf(bigInteger)) + 1);
-            draft.setWorkFlowId(draft.getWorkFlowCode() + "_" + draft.getWorkFlowVersion());
+            draft.setWorkFlowVersion(Integer.valueOf(String.valueOf(bigInteger)) + 1);
+            draft.setWorkFlowId(draft.getWorkFlowId() + "_" + draft.getWorkFlowVersion());
             repo.save(draft);
+
             List<NodeModel> nodeList = parse(draft.getSourceData(), draft.getWorkFlowId(), draft.getTenantId());
-            nodeRepository.saveAll(nodeList);
-            WorkFlowModel flowModel = getWorkflowbyIdAndtId(draft.getWorkFlowId(), draft.getTenantId());
+            nodeRepo.saveAll(nodeList);
+
+            WorkFlowModel flowModel = getWorkflowbyIdandtId(draft.getWorkFlowId(), draft.getTenantId());
             List<NodeConfig> nodeConfig = nodeConfigBuilder.getNodeConfig(flowModel.getNodeProperties());
             nodeConfigRepo.saveAll(nodeConfig);
+
             return new AppResponseDto("200", null, "success", null);
         } catch (Exception e) {
             return new AppResponseDto("500", e.getMessage(), "failure", null);
         }
+
     }
 
-    public WorkFlowModel getWorkflowbyIdAndtId(String wfId, String tID) {
+    public WorkFlowModel getWorkflowbyIdandtId(String wfId, String tID) {
         WorkFlowModel byWorkflowIDAndTenantID = repo.findByWorkFlowIdAndTenantId(wfId, tID);
-        List<NodeModel> nodeModelList = nodeRepository.findByWorkflowIdAndTenantId(wfId, tID);
+        List<NodeModel> nodeModelList = nodeRepo.findByWorkflowIdAndTenantId(wfId, tID);
         byWorkflowIDAndTenantID.setNodeProperties(nodeModelList);
         return byWorkflowIDAndTenantID;
     }
 
-    @Override
-    public AppResponseDto processDeleteStatus(String id) {
-        return null;
+    public BigInteger generateAltKey() {
+        return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
     }
 
     public List<NodeModel> parse(String xml, String workflowCode, String tenantId) {
@@ -127,20 +126,4 @@ public class WorkFlowServiceImpl implements WorkFlowService {
         }
     }
 
-    public BigInteger generateAltKey() {
-        return new BigInteger(ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE) + "");
-    }
 }
-
-
-
-//datamanagerservice--- db operation (jdbc template )
-//-- getSingleTransactionData(entityname,selectfield,queryfield,queryfieldvalue,tenantId)
-
-//    -- boolean executeNode(workflowtransactioncontext,nodeexecutioncontext)
-//            NodeImplentation  (fasset)
-//    --
-
-//    --
-
-

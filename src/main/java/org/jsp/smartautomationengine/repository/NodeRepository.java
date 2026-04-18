@@ -10,4 +10,5 @@ import java.util.List;
 @Repository
 public interface NodeRepository extends JpaRepository<NodeModel, BigInteger> {
     List<NodeModel> findByWorkflowIdAndTenantId(String workflowId, String tenantId);
+    List<NodeModel> findByWorkflowId(String workflowId);
 }

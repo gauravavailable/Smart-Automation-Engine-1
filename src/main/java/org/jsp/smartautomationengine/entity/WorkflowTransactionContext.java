@@ -29,7 +29,6 @@ public class WorkflowTransactionContext implements Cloneable {
     }
 
     public void setCurrentNodeExecutionContextMap(Map<String, NodeExecutionContext> map) {
-
         Map<String, NodeExecutionContext> copy = new HashMap<>();
         for (Map.Entry<String, NodeExecutionContext> entry : map.entrySet()) {
             copy.put(
@@ -37,10 +36,8 @@ public class WorkflowTransactionContext implements Cloneable {
                     entry.getValue() != null ? entry.getValue().clone() : null
             );
         }
-
         this.currentNodeExecutionContextMap = copy;
     }
-
 
     @Override
     public WorkflowTransactionContext clone() {
@@ -61,8 +58,6 @@ public class WorkflowTransactionContext implements Cloneable {
             clone.workFlowModel = this.workFlowModel != null ? this.workFlowModel.clone() : null;
             clone.executionStartDate = this.executionStartDate != null ? (Date) this.executionStartDate.clone() : null;
             clone.executionEndDate = this.executionEndDate != null ? (Date) this.executionEndDate.clone() : null;
-
-
             return clone;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
