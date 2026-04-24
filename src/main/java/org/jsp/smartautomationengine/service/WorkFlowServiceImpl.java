@@ -125,5 +125,4 @@ public class WorkFlowServiceImpl implements WorkFlowService {
             throw new RuntimeException("Error parsing BPMN XML", e);
         }
     }
-
 }
