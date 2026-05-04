@@ -9,6 +9,7 @@ import java.util.List;
 
 @Repository
 public interface NodeConfigRepo extends JpaRepository<NodeConfig, BigInteger> {
+
     public NodeConfig findByNodeIdAndIsStartNodeTrue(String nodeId);
 
     public List<NodeConfig> findByIsStartNodeFalse();

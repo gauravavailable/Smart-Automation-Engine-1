@@ -1,5 +1,42 @@
-2026-04-22T00:00:15.284+05:30  INFO 17432 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-04-22T00:00:15.527+05:30  INFO 17432 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-04-22T00:00:15.536+05:30  INFO 17432 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-04-22T00:00:15.552+05:30  INFO 17432 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-04-22T00:00:15.568+05:30  INFO 17432 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-04-27T21:22:47.345+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Starting SmartAutomationEngineApplication using Java 17.0.18 with PID 16268 (H:\JavaPractice\Java\SmartAutomationEngine\target\classes started by Gaurav in H:\JavaPractice\Java\SmartAutomationEngine)
+2026-04-27T21:22:47.345+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-27T21:22:47.428+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-27T21:22:47.428+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-27T21:22:48.714+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-27T21:22:48.807+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 79 ms. Found 5 JPA repository interfaces.
+2026-04-27T21:22:49.655+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-27T21:22:49.670+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-27T21:22:49.670+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-27T21:22:49.729+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2300 ms
+2026-04-27T21:22:49.902+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-27T21:22:50.439+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@73eba20e
+2026-04-27T21:22:50.439+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-27T21:22:50.507+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-27T21:22:50.570+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-27T21:22:51.204+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-27T21:22:51.352+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/auto_engine]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: auto_engine/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-27T21:22:52.566+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-27T21:22:52.660+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-27T21:22:52.747+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-27T21:22:53.698+05:30  WARN 16268 --- [SmartAutomationEngine] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-27T21:22:53.747+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-04-27T21:22:54.289+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-04-27T21:22:54.389+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/SmartAutomationEngine'
+2026-04-27T21:22:54.389+05:30  INFO 16268 --- [SmartAutomationEngine] [restartedMain] o.j.s.SmartAutomationEngineApplication   : Started SmartAutomationEngineApplication in 7.715 seconds (process running for 10.116)
+2026-04-27T22:18:26.855+05:30  WARN 16268 --- [SmartAutomationEngine] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=24m5s839ms751µs500ns).
+2026-04-27T22:24:48.604+05:30  INFO 16268 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-04-27T22:24:48.773+05:30  INFO 16268 --- [SmartAutomationEngine] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-04-27T22:24:48.853+05:30  INFO 16268 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-27T22:24:48.901+05:30  INFO 16268 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-04-27T22:24:48.917+05:30  INFO 16268 --- [SmartAutomationEngine] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

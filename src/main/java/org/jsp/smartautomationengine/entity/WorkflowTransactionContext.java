@@ -22,20 +22,25 @@ public class WorkflowTransactionContext implements Cloneable {
     private Date executionStartDate;
     private Date executionEndDate;
 
-    public Map<String, NodeExecutionContext> getCurrentNodeExecutionContextMap() {
-        return currentNodeExecutionContextMap != null
-                ? Collections.unmodifiableMap(currentNodeExecutionContextMap)
-                : null;
+    public void addNodeExecutionContext(String nodeId, NodeExecutionContext ctx) {
+        if (this.currentNodeExecutionContextMap == null) {
+            this.currentNodeExecutionContextMap = new HashMap<>();
+        }
+        this.currentNodeExecutionContextMap.put(nodeId, ctx);
     }
 
     public void setCurrentNodeExecutionContextMap(Map<String, NodeExecutionContext> map) {
+        if (map == null) {
+            this.currentNodeExecutionContextMap = null;
+            return;
+        }
+
         Map<String, NodeExecutionContext> copy = new HashMap<>();
         for (Map.Entry<String, NodeExecutionContext> entry : map.entrySet()) {
-            copy.put(
-                    entry.getValue().getCurrentNodeConfig().getNodeId(),
-                    entry.getValue() != null ? entry.getValue().clone() : null
-            );
+            copy.put(entry.getKey(),
+                    entry.getValue() != null ? entry.getValue().clone() : null);
         }
+
         this.currentNodeExecutionContextMap = copy;
     }
 
@@ -43,21 +48,6 @@ public class WorkflowTransactionContext implements Cloneable {
     public WorkflowTransactionContext clone() {
         try {
             WorkflowTransactionContext clone = (WorkflowTransactionContext) super.clone();
-            clone.remarks = this.remarks;
-            clone.workflowTransactionEntity = this.workflowTransactionEntity.clone();
-            clone.nextNodeConfig = this.nextNodeConfig != null ? this.nextNodeConfig.clone() : null;
-
-            if (this.currentNodeExecutionContextMap != null) {
-                HashMap<String, NodeExecutionContext> map = new HashMap<>();
-                for (Map.Entry<String, NodeExecutionContext> entry : this.currentNodeExecutionContextMap.entrySet()) {
-                    map.put(entry.getKey(), entry.getValue() != null ? entry.getValue().clone() : null);
-                }
-                clone.currentNodeExecutionContextMap = map;
-            } else clone.currentNodeExecutionContextMap = null;
-
-            clone.workFlowModel = this.workFlowModel != null ? this.workFlowModel.clone() : null;
-            clone.executionStartDate = this.executionStartDate != null ? (Date) this.executionStartDate.clone() : null;
-            clone.executionEndDate = this.executionEndDate != null ? (Date) this.executionEndDate.clone() : null;
             return clone;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
